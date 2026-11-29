@@ -80,9 +80,16 @@ export const HealthSection = async ({ owner, repo, data }: HealthSectionProps) =
 	let issue = health?.files?.issue_template;
 
 	if (!issue) {
+		// a throw inside a component never reaches the error handler (the renderer
+		// swaps the whole response for an opaque 500), so a failed lookup is
+		// treated the same as a missing template
 		issue = await withServerTiming(event, "issue_template", () =>
 			ghApi.getIssueTemplate(owner, repo),
-		);
+		).catch((error: unknown) => {
+			console.error(error);
+
+			return null;
+		});
 	}
 
 	return (

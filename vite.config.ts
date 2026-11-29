@@ -11,6 +11,11 @@ export default defineConfig({
 	build: {
 		sourcemap: true,
 	},
+	define: {
+		// edge cache namespace: html cached by the previous deploy must not be
+		// served after this one, it links to asset hashes that no longer exist
+		__EDGE_CACHE_BUILD_ID__: JSON.stringify(Date.now().toString(36)),
+	},
 	plugins: [
 		yamf({
 			nitro: {

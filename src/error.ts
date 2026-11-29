@@ -1,5 +1,6 @@
 import { defineErrorHandler } from "nitro";
 import type { NitroErrorHandler } from "nitro/types";
+import { DEFAULT_RETRY_AFTER } from "~/lib/upstream";
 
 const escapeHtml = (value: string) =>
 	value
@@ -9,11 +10,27 @@ const escapeHtml = (value: string) =>
 		.replaceAll('"', "&quot;")
 		.replaceAll("'", "&#39;");
 
-const errorHandler: NitroErrorHandler = defineErrorHandler(error => {
+const errorHandler: NitroErrorHandler = defineErrorHandler((error, event) => {
 	console.error(error);
 
-	const status = error.statusCode ?? 500;
-	const message = error.statusMessage ?? "Something went wrong";
+	const status = error.status;
+	const message = error.statusText ?? "Something went wrong";
+
+	const headers = new Headers(error.headers);
+	// an error is never worth caching, and Retry-After asks crawlers to come back later
+	headers.set("cache-control", "no-store");
+	if (status === 503 && !headers.has("retry-after")) {
+		headers.set("retry-after", String(DEFAULT_RETRY_AFTER));
+	}
+
+	// badge consumers (shields.io) expect JSON from the API, not an HTML page
+	if (new URL(event.req.url).pathname.startsWith("/api/")) {
+		headers.set("content-type", "application/json; charset=utf-8");
+
+		return new Response(JSON.stringify({ error: message }), { status, headers });
+	}
+
+	headers.set("content-type", "text/html; charset=utf-8");
 
 	// error pages must not be indexed
 	return new Response(
@@ -31,10 +48,7 @@ const errorHandler: NitroErrorHandler = defineErrorHandler(error => {
 <a href="/" style="color: #3b82f6;">ghloc</a>
 </body>
 </html>`,
-		{
-			status,
-			headers: { "content-type": "text/html; charset=utf-8" },
-		},
+		{ status, headers },
 	);
 });
 
