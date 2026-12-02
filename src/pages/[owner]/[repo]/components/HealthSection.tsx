@@ -78,11 +78,17 @@ export const HealthSection = async ({ owner, repo, data }: HealthSectionProps) =
 		pull_request_template: pr,
 	} = health?.files ?? {};
 	let issue = health?.files?.issue_template;
+	let issueTemplateUnavailable = false;
 
 	if (!issue) {
 		issue = await withServerTiming(event, "issue_template", () =>
 			ghApi.getIssueTemplate(owner, repo),
-		);
+		).catch((error: unknown) => {
+			console.error(error);
+			issueTemplateUnavailable = true;
+
+			return null;
+		});
 	}
 
 	return (
@@ -106,7 +112,13 @@ export const HealthSection = async ({ owner, repo, data }: HealthSectionProps) =
 					url={contributing?.html_url}
 				/>
 				<HealthSectionItem
-					text={issue ? "Issue template" : "No issue template"}
+					text={
+						issueTemplateUnavailable
+							? "Failed to load issue template"
+							: issue
+								? "Issue template"
+								: "No issue template"
+					}
 					url={issue?.html_url}
 				/>
 				<HealthSectionItem

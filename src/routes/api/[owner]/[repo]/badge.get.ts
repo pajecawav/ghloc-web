@@ -1,8 +1,8 @@
-import { HTTPError } from "nitro/h3";
 import { defineHandler, getQuery, getRouterParams, setHeader, withServerTiming } from "nitro/h3";
 import { humanize } from "~/lib/format";
 import { ghlocApi, type Locs } from "~/lib/ghloc/api";
 import { ghApi } from "~/lib/github/api";
+import { throwUpstreamError } from "~/lib/upstream";
 
 export default defineHandler(async event => {
 	const { owner, repo } = getRouterParams(event);
@@ -22,9 +22,8 @@ export default defineHandler(async event => {
 		locs = await withServerTiming(event, "locs", () =>
 			ghlocApi.getLocs({ owner, repo, branch, filter }),
 		);
-	} catch (e) {
-		console.error("Failed to fetch locs", e);
-		throw new HTTPError({ statusCode: 500, statusMessage: "Failed to fetch locs" });
+	} catch (error) {
+		throwUpstreamError(error, "Repo not found");
 	}
 
 	setHeader(event, "cache-control", "public, max-age=60");

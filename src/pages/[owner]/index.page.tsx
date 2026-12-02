@@ -1,9 +1,9 @@
 import { definePage } from "@pajecawav/yamf";
-import { useEvent } from "@pajecawav/yamf";
 import { withServerTiming } from "nitro/h3";
 import { Heading } from "~/components/Heading";
-import { ghApi } from "~/lib/github/api";
+import { ghApi, type GHApiGetReposResponse } from "~/lib/github/api";
 import { buildPageTitle } from "~/lib/title";
+import { throwUpstreamError } from "~/lib/upstream";
 import { RepoCard } from "./components/RepoCard";
 
 export default definePage({
@@ -11,7 +11,7 @@ export default definePage({
 		maxAge: 60,
 		swr: 7 * 24 * 60 * 60,
 	},
-	render: (event, { head }) => {
+	render: async (event, { head }) => {
 		const { owner } = event.context.params ?? {};
 
 		const title = buildPageTitle(`${owner} GitHub repositories`);
@@ -27,19 +27,24 @@ export default definePage({
 			],
 		});
 
-		return <OwnerPage owner={owner} />;
+		// Fetch before rendering: component errors are swallowed by the renderer
+		// and would bypass the application's error handler.
+		const repos = await withServerTiming(event, "repos", () => ghApi.getRepos(owner)).catch(
+			(error: unknown) => {
+				throwUpstreamError(error, "Owner not found");
+			},
+		);
+
+		return <OwnerPage owner={owner} repos={repos} />;
 	},
 });
 
 interface OwnerPageProps {
 	owner: string;
+	repos: GHApiGetReposResponse;
 }
 
-export const OwnerPage = async ({ owner }: OwnerPageProps) => {
-	const event = useEvent();
-
-	const repos = await withServerTiming(event, "repos", () => ghApi.getRepos(owner));
-
+export const OwnerPage = ({ owner, repos }: OwnerPageProps) => {
 	return (
 		<div className="flex flex-col gap-5">
 			<div className="flex items-center">
