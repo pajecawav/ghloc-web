@@ -1,4 +1,3 @@
-import { HTTPError } from "nitro/h3";
 import { defineHandler, getQuery, getRouterParams, withServerTiming } from "nitro/h3";
 import { ImageResponse } from "takumi-js/response";
 import { GitHubIcon } from "~/components/icons/GitHubIcon";
@@ -6,6 +5,7 @@ import { formatNumber } from "~/lib/format";
 import { type Locs, ghlocApi } from "~/lib/ghloc/api";
 import { ghApi } from "~/lib/github/api";
 import { getLanguageFromExtension } from "~/lib/languages";
+import { throwUpstreamError } from "~/lib/upstream";
 
 const colors = {
 	text: "#e5e7eb",
@@ -32,9 +32,8 @@ export default defineHandler(async event => {
 		locs = await withServerTiming(event, "locs", () =>
 			ghlocApi.getLocs({ owner, repo, branch, filter }),
 		);
-	} catch (e) {
-		console.error("Failed to fetch locs", e);
-		throw new HTTPError({ statusCode: 500, statusMessage: "Failed to fetch locs" });
+	} catch (error) {
+		throwUpstreamError(error, "Repo not found");
 	}
 
 	return buildImageResponse(owner, repo, locs);

@@ -10,6 +10,7 @@
 		"dev": "cross-env FORCE_COLOR=1 npm-run-all -l -s build:languages dev:vite",
 		"dev:vite": "vite",
 		"preview": "vite preview",
+		"test": "node --test src/lib/*.test.ts",
 		"lint": "cross-env FORCE_COLOR=1 run-p -lc lint:*",
 		"lint:oxlint": "oxlint .",
 		"lint:tsc": "tsgo --noEmit",

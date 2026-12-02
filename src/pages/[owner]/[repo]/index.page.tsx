@@ -1,9 +1,9 @@
 import { definePage } from "@pajecawav/yamf";
 import { HTTPError, getQuery, withServerTiming } from "nitro/h3";
-import { FetchError } from "ofetch";
 import { getGhlocGetLocsUrl } from "~/lib/ghloc/api";
 import { ghApi, type GHApiGetRepoResponse } from "~/lib/github/api";
 import { buildPageTitle } from "~/lib/title";
+import { throwUpstreamError } from "~/lib/upstream";
 import { CommitsSection } from "./components/CommitsSection";
 import { HealthSection } from "./components/HealthSection";
 import { InfoSection } from "./components/InfoSection";
@@ -30,28 +30,17 @@ export default definePage({
 			throw new HTTPError({ statusCode: 400, statusMessage: "Missing owner or repo" });
 		}
 
-		let data: GHApiGetRepoResponse | null = null;
-
-		try {
-			data = await withServerTiming(event, "repo", () => ghApi.getRepo(owner, repo));
-		} catch (error) {
-			if (error instanceof FetchError && error.statusCode === 404) {
-				throw new HTTPError({ statusCode: 404, statusMessage: "Repo not found" });
-			}
-
-			console.error("Failed to fetch repo:", error);
-		}
+		// Metadata failures must not turn a missing repo into a successful page
+		// or a temporary GitHub outage into a permanent "not found".
+		const data = await withServerTiming(event, "repo", () => ghApi.getRepo(owner, repo)).catch(
+			(error: unknown) => {
+				throwUpstreamError(error, "Repo not found");
+			},
+		);
 
 		// no redirect to ?branch=…: serve the canonical URL directly with the
 		// default branch resolved server-side (consolidates SEO signals)
-		const branch = branchParam ?? data?.default_branch;
-
-		if (!branch) {
-			throw new HTTPError({
-				statusCode: 500,
-				statusMessage: "Failed to fetch repo",
-			});
-		}
+		const branch = branchParam ?? data.default_branch;
 
 		const canonical = `${event.url.origin}/${owner}/${repo}`;
 		const ownerUrl = `${event.url.origin}/${owner}`;
