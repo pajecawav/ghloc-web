@@ -9,7 +9,7 @@ import { PackageSectionFallback } from "./PackageSectionFallback";
 import { PackageJson } from "./types";
 
 interface PackageSectionProps extends CommonSectionProps {
-	branch: string;
+	branch?: string;
 }
 
 export const PackageSection = async ({ owner, repo, branch }: PackageSectionProps) => {
@@ -18,7 +18,7 @@ export const PackageSection = async ({ owner, repo, branch }: PackageSectionProp
 	let packageJsonRaw;
 	try {
 		packageJsonRaw = await withServerTiming(event, "pkgJson", () =>
-			ghApi.getFile(owner, repo, "package.json", branch),
+			ghApi.getFile(owner, repo, "package.json", branch ?? "HEAD"),
 		);
 	} catch (error) {
 		console.error(error);

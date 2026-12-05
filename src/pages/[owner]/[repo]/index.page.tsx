@@ -3,7 +3,7 @@ import { HTTPError, getQuery, withServerTiming } from "nitro/h3";
 import { getGhlocGetLocsUrl } from "~/lib/ghloc/api";
 import { ghApi, type GHApiGetRepoResponse } from "~/lib/github/api";
 import { buildPageTitle } from "~/lib/title";
-import { throwUpstreamError } from "~/lib/upstream";
+import { fallbackOnUpstreamError } from "~/lib/upstream";
 import { CommitsSection } from "./components/CommitsSection";
 import { HealthSection } from "./components/HealthSection";
 import { InfoSection } from "./components/InfoSection";
@@ -30,17 +30,15 @@ export default definePage({
 			throw new HTTPError({ statusCode: 400, statusMessage: "Missing owner or repo" });
 		}
 
-		// Metadata failures must not turn a missing repo into a successful page
-		// or a temporary GitHub outage into a permanent "not found".
+		// Metadata is optional: render placeholders and client islands on outages.
+		// Only a confirmed missing repo should prevent the page from rendering.
 		const data = await withServerTiming(event, "repo", () => ghApi.getRepo(owner, repo)).catch(
-			(error: unknown) => {
-				throwUpstreamError(error, "Repo not found");
-			},
+			(error: unknown) => fallbackOnUpstreamError(error, "Repo not found"),
 		);
 
 		// no redirect to ?branch=…: serve the canonical URL directly with the
 		// default branch resolved server-side (consolidates SEO signals)
-		const branch = branchParam ?? data.default_branch;
+		const branch = branchParam ?? data?.default_branch;
 
 		const canonical = `${event.url.origin}/${owner}/${repo}`;
 		const ownerUrl = `${event.url.origin}/${owner}`;
@@ -55,7 +53,7 @@ export default definePage({
 				{ property: "og:description", content: description },
 				{
 					property: "og:image",
-					content: `${event.url.origin}/api/${owner}/${repo}/og-image?branch=${encodeURIComponent(branch)}`,
+					content: `${event.url.origin}/api/${owner}/${repo}/og-image${branch ? `?branch=${encodeURIComponent(branch)}` : ""}`,
 				},
 				{ property: "og:image:width", content: "1200" },
 				{ property: "og:image:height", content: "630" },
@@ -147,7 +145,7 @@ const buildJsonLd = ({
 };
 
 interface RepoPageProps extends CommonSectionProps {
-	branch: string;
+	branch?: string;
 }
 
 export const RepoPage = (props: RepoPageProps) => {

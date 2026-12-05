@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { HTTPError } from "nitro/h3";
 import { createFetch, FetchError } from "ofetch";
-import { DEFAULT_RETRY_AFTER, throwUpstreamError } from "./upstream.ts";
+import { DEFAULT_RETRY_AFTER, fallbackOnUpstreamError, throwUpstreamError } from "./upstream.ts";
 
 const NOW = Date.UTC(2026, 11, 3, 12);
 
@@ -135,6 +135,38 @@ await test("preserves unexpected programming errors", () => {
 
 	assert.throws(
 		() => throwUpstreamError(error, "Repo not found"),
+		(thrown: unknown) => thrown === error,
+	);
+});
+
+for (const status of [401, 403, 429, 500, 503]) {
+	await test(`page metadata falls back to null on upstream ${status}`, async () => {
+		const error = await requestFailure(status);
+		assert.equal(fallbackOnUpstreamError(error, "Repo not found"), null);
+	});
+}
+
+for (const status of [404, 451]) {
+	await test(`page metadata preserves upstream ${status} as not found`, async () => {
+		const error = await requestFailure(status);
+		assert.throws(
+			() => fallbackOnUpstreamError(error, "Repo not found"),
+			(mapped: unknown) => mapped instanceof HTTPError && mapped.status === 404,
+		);
+	});
+}
+
+await test("page metadata falls back on a network failure", () => {
+	assert.equal(
+		fallbackOnUpstreamError(new FetchError("Network unavailable"), "Repo not found"),
+		null,
+	);
+});
+
+await test("page metadata does not hide programming errors", () => {
+	const error = new TypeError("Unexpected bug");
+	assert.throws(
+		() => fallbackOnUpstreamError(error, "Repo not found"),
 		(thrown: unknown) => thrown === error,
 	);
 });

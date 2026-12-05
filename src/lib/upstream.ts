@@ -8,6 +8,15 @@ const MAX_RETRY_AFTER = 60 * 60;
 
 const NOT_FOUND_STATUSES = new Set([404, 451]);
 
+/** Page metadata is optional: keep rendering on outages, but preserve real 404s. */
+export function fallbackOnUpstreamError(error: unknown, notFoundText: string): null {
+	if (!(error instanceof FetchError) || NOT_FOUND_STATUSES.has(error.statusCode ?? 0)) {
+		throwUpstreamError(error, notFoundText);
+	}
+
+	return null;
+}
+
 const retryAfterFrom = (response: Response | undefined): number => {
 	const now = Date.now();
 	const retryAfter = response?.headers.get("retry-after");

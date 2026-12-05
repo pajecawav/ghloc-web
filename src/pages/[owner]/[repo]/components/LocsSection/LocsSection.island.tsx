@@ -20,7 +20,7 @@ import { PathBreadcrums } from "./components/PathBreadcrumbs";
 import { isFolder, type SortOrder, useLocs } from "./hooks/useLocs";
 
 interface LocsSectionProps extends CommonSectionProps, IslandProps {
-	branch: string;
+	branch?: string;
 	/**
 	 * Server-resolved LOC data (snapshot or a fast live fetch) for the
 	 * unfiltered default view. Lets the table render without waiting for the
@@ -154,7 +154,7 @@ export default function LocsSection({ owner, repo, branch, initialLocs }: LocsSe
 								<FilePreview
 									owner={owner}
 									repo={repo}
-									branch={branch}
+									branch={branch ?? "HEAD"}
 									path={path}
 									loc={locs}
 								/>
