@@ -36,7 +36,7 @@
 		"@types/node": "^26.6.11",
 		"@typescript/native-preview": "7.0.0-dev.20260707.2",
 		"cross-env": "^10.1.0",
-		"hono": "^4.13.22",
+		"hono": "^5.0.1",
 		"husky": "^9.1.7",
 		"lint-staged": "^17.6.2",
 		"miniflare": "^4.20260730.0",
