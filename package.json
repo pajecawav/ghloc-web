@@ -28,7 +28,7 @@
 		"takumi-js": "^2.22.1"
 	},
 	"devDependencies": {
-		"@octokit/types": "^18.0.0",
+		"@octokit/types": "^19.0.0",
 		"@pajecawav/tools": "^0.1.1",
 		"@pajecawav/yamf": "^0.0.12",
 		"@tailwindcss/vite": "^4.3.5",
