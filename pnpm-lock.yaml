@@ -181,9 +181,6 @@ settings:
   autoInstallPeers: true
   excludeLinksFromLockfile: false
 
-patchedDependencies:
-  '@takumi-rs/wasm': bd9682fc7acf41867dae7a3b1b6b92b1c3d3c3bc7d79a3246340e2a3c7838a81
-
 importers:
 
   .:
@@ -1304,8 +1301,8 @@ packages:
     engines: {node: '>=20'}
     hasBin: true
 
-  cross-spawn@7.0.6:
-    resolution: {integrity: sha512-uV2QOWP2nWzsy2aMp8aRibhi9dlzF5Hgh5SHaB9OiTGEyDTiJJyx0uy51QXdyWbtAHNua4XJzUKca3OzKUd3vA==}
+  cross-spawn@7.1.2:
+    resolution: {integrity: sha512-8BPK2r+sKWC8sDinRwLwrFMq2lXTBBwzYYEB9LiCznfMurOi4FOvQflq3XOLGG+HPdMSVpe+k/s96+AtDEOgPg==}
     engines: {node: '>= 8'}
 
   crossws@0.4.17:
@@ -2598,7 +2595,7 @@ snapshots:
     optionalDependencies:
       react: 19.2.8
 
-  '@takumi-rs/wasm@2.23.2(patch_hash=bd9682fc7acf41867dae7a3b1b6b92b1c3d3c3bc7d79a3246340e2a3c7838a81)(react@19.2.8)':
+  '@takumi-rs/wasm@2.23.2(react@19.2.8)':
     dependencies:
       '@takumi-rs/helpers': 2.23.2(react@19.2.8)
     transitivePeerDependencies:
@@ -2705,9 +2702,9 @@ snapshots:
   cross-env@10.1.0:
     dependencies:
       '@epic-web/invariant': 1.0.0
-      cross-spawn: 7.0.6
+      cross-spawn: 7.1.2
 
-  cross-spawn@7.0.6:
+  cross-spawn@7.1.2:
     dependencies:
       path-key: 3.1.1
       shebang-command: 2.0.0
@@ -2945,7 +2942,7 @@ snapshots:
   npm-run-all2@9.1.0:
     dependencies:
       argsclopts: 1.1.1
-      cross-spawn: 7.0.6
+      cross-spawn: 7.1.2
       picomatch: 4.0.7
       pidtree: 1.0.0
       read-package-json-fast: 6.0.0
@@ -3210,7 +3207,7 @@ snapshots:
     dependencies:
       '@takumi-rs/core': 2.23.2(react@19.2.8)
       '@takumi-rs/helpers': 2.23.2(react@19.2.8)
-      '@takumi-rs/wasm': 2.23.2(patch_hash=bd9682fc7acf41867dae7a3b1b6b92b1c3d3c3bc7d79a3246340e2a3c7838a81)(react@19.2.8)
+      '@takumi-rs/wasm': 2.23.2(react@19.2.8)
     transitivePeerDependencies:
       - csstype
       - preact

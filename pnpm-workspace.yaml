@@ -6,8 +6,6 @@ allowBuilds:
     esbuild: true
     sharp: true
     workerd: true
-patchedDependencies:
-    "@takumi-rs/wasm": patches/@takumi-rs__wasm.patch
 minimumReleaseAgeExclude:
     - "@pajecawav/yamf@0.1.0"
     - nitro@3.0.261211-rc

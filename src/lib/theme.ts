@@ -15,8 +15,8 @@ export const getTheme = (): Theme => {
 	}
 
 	const storedTheme = window.localStorage.getItem(THEME_LS_KEY);
-	if (typeof storedTheme === "string") {
-		return storedTheme as Theme;
+	if (storedTheme === Theme.LIGHT || storedTheme === Theme.DARK) {
+		return storedTheme;
 	}
 
 	const userMedia = window.matchMedia("(prefers-color-scheme: dark)");

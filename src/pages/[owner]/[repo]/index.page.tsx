@@ -21,10 +21,10 @@ export default definePage({
 	render: async (event: any, { head }: any) => {
 		const owner = event.context.params?.owner;
 		const repo = event.context.params?.repo;
-		const { branch: branchParam, filter } = getQuery(event) as {
+		const { branch: branchParam, filter } = getQuery<{
 			branch?: string;
 			filter?: string;
-		};
+		}>(event);
 
 		if (!owner || !repo) {
 			throw new HTTPError({ statusCode: 400, statusMessage: "Missing owner or repo" });
