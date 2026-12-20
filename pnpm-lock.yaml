@@ -231,9 +231,6 @@ importers:
       hono:
         specifier: ^5.0.3
         version: 5.0.3
-      husky:
-        specifier: ^9.1.7
-        version: 9.1.7
       miniflare:
         specifier: ^5.20261216.0
         version: 5.20261216.0(@types/node@26.6.12)
