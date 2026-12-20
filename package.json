@@ -25,7 +25,7 @@
 		"devalue": "^6.0.4",
 		"ofetch": "^1.5.1",
 		"swr": "^2.5.1",
-		"takumi-js": "^2.22.1"
+		"takumi-js": "^2.23.2"
 	},
 	"devDependencies": {
 		"@octokit/types": "^19.0.0",
@@ -36,19 +36,19 @@
 		"@types/node": "^26.6.12",
 		"@typescript/native-preview": "7.0.0-dev.20260707.2",
 		"cross-env": "^10.1.0",
-		"hono": "^5.0.1",
+		"hono": "^5.0.3",
 		"husky": "^9.1.7",
 		"lint-staged": "^17.7.0",
-		"miniflare": "^5.20261208.0",
+		"miniflare": "^5.20261216.0",
 		"nitro": "3.0.261211-rc",
 		"npm-run-all2": "^9.1.0",
-		"oxfmt": "^0.82.0",
-		"oxlint": "^1.97.0",
-		"oxlint-tsgolint": "^7.0.2009",
-		"rimraf": "^6.1.4",
+		"oxfmt": "^0.83.0",
+		"oxlint": "^1.98.0",
+		"oxlint-tsgolint": "^7.1.2000",
+		"rimraf": "^6.1.5",
 		"rollup-plugin-visualizer": "^7.3.0",
 		"tailwindcss": "^4.3.5",
-		"vite": "^8.4.2"
+		"vite": "^8.4.4"
 	},
-	"packageManager": "pnpm@12.29.0"
+	"packageManager": "pnpm@12.30.1"
 }
