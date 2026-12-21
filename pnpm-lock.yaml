@@ -208,8 +208,8 @@ importers:
         specifier: ^19.0.0
         version: 19.0.0
       '@pajecawav/tools':
-        specifier: ^0.1.1
-        version: 0.1.1(jiti@2.7.0)(oxfmt@0.83.0)(oxlint@1.98.0(oxlint-tsgolint@7.1.2000))
+        specifier: ^0.2.0
+        version: 0.2.0(jiti@2.7.0)(oxfmt@0.83.0)(oxlint@1.98.0(oxlint-tsgolint@7.1.2000))
       '@pajecawav/yamf':
         specifier: ^0.1.0
         version: 0.1.0(hono@5.0.3)(react@19.2.8)(rolldown@1.5.1)(vite@8.4.4(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))
@@ -300,12 +300,12 @@ packages:
   '@cloudflare/workers-types@5.20261216.1':
     resolution: {integrity: sha512-/mL94z0tfDmCqzcRegW8hJ/O8R8qMXXcTISmmmbWWVg7+t3m9O7s4h9o+NeIES5ZQH1i7C/rx6jg4Z4W5AgATw==}
 
-  '@commitlint/config-conventional@21.2.4':
-    resolution: {integrity: sha512-IRldtwgNmR0SySR7wizFbhRmq45lPt6H3XCNTMyVN7jrPLgi8JlTRR6Eg1HLWUQt9P1Lh3k6eY25ilDa47EE6w==}
+  '@commitlint/config-conventional@21.3.0':
+    resolution: {integrity: sha512-jWTouDSbhDqlJyJCN3RW0v7nxhU28MsUb5Gsrp8An6W4Xqa3GkrvjMdRbnoVX7S8oVgHy12p8Pmq2r8PCPOQ7w==}
     engines: {node: '>=22.12.0'}
 
-  '@commitlint/types@21.2.3':
-    resolution: {integrity: sha512-sGEA473TlCvhCGNoTBY9OXZVWdscIXdGt0dm8EpB+2MRfmt8LNh/X56P/T3nCtEB+eH5qGEa3odphSAoUxSfSQ==}
+  '@commitlint/types@21.3.0':
+    resolution: {integrity: sha512-3tg5Ea8vNvA1a1oBoyTcRXNJwVWZec9LBxud8XYmljNeYtya2ZToaGUyFlAfctiHIHDmf1Ijq5F8zXmnEY9r2w==}
     engines: {node: '>=22.12.0'}
 
   '@conventional-changelog/template@1.2.1':
@@ -797,8 +797,8 @@ packages:
   '@pajecawav/prettier-config@1.0.2':
     resolution: {integrity: sha512-bduI6Yz4dSl7my0IYWM3EAucDTSvkLAbpWQNXACE9ElvZH2wkpCoMwu6bE8bzD/ZHgH3ZlCfbbNetNzi+bKm2A==}
 
-  '@pajecawav/tools@0.1.1':
-    resolution: {integrity: sha512-bhhZbuR+6NYxothlACzwMt7XSNfbOqF/A6fU/cbpnYWLnui5FBBbRGKMobZC2O7NKmjYlpT7EDZWg9DLTsgU5Q==}
+  '@pajecawav/tools@0.2.0':
+    resolution: {integrity: sha512-FX4SD1a72+8sA0VCVXXzPs79VzhPnPOZFt4djXGEiDS5zgV1EKabB480Dfn1+k7chGh+zrh+xiEXKhptvQcPMw==}
     hasBin: true
     peerDependencies:
       oxfmt: '>=0.63.0 <1'
@@ -1358,9 +1358,6 @@ packages:
   execa@10.2.1:
     resolution: {integrity: sha512-/Bofl3ZBh2Q4/PG0W63qFzP5vDAypi8Zc90UWTBzaDNIYiX7apPOd0N6L8hG8CojUdq4V51adu8BObP+iVsSTw==}
     engines: {node: '>=22'}
-
-  exsolve@1.1.3:
-    resolution: {integrity: sha512-kuzL9zherLQoqDeQaS55AiiIg1kb4KYXaSusTtgZTPlvKP2gGCI82LNmBNh5RjDVUXIcmgx+/Mx7vPwRzBbhJA==}
 
   exsolve@1.3.1:
     resolution: {integrity: sha512-txD0+e6e5uj8ZIKtTgH4wl1ZuNgENMTx/LYtdUDZHUj0juUDGBJHG4NGL3hwoNNj362VGP6gI5KjkVniSqkm5g==}
@@ -2054,12 +2051,12 @@ snapshots:
 
   '@cloudflare/workers-types@5.20261216.1': {}
 
-  '@commitlint/config-conventional@21.2.4':
+  '@commitlint/config-conventional@21.3.0':
     dependencies:
-      '@commitlint/types': 21.2.3
+      '@commitlint/types': 21.3.0
       conventional-changelog-conventionalcommits: 10.2.1
 
-  '@commitlint/types@21.2.3':
+  '@commitlint/types@21.3.0':
     dependencies:
       conventional-commits-parser: 7.1.2
       picocolors: 1.1.1
@@ -2355,10 +2352,10 @@ snapshots:
 
   '@pajecawav/prettier-config@1.0.2': {}
 
-  '@pajecawav/tools@0.1.1(jiti@2.7.0)(oxfmt@0.83.0)(oxlint@1.98.0(oxlint-tsgolint@7.1.2000))':
+  '@pajecawav/tools@0.2.0(jiti@2.7.0)(oxfmt@0.83.0)(oxlint@1.98.0(oxlint-tsgolint@7.1.2000))':
     dependencies:
-      '@commitlint/config-conventional': 21.2.4
-      '@commitlint/types': 21.2.3
+      '@commitlint/config-conventional': 21.3.0
+      '@commitlint/types': 21.3.0
       '@pajecawav/prettier-config': 1.0.2
       c12: 4.0.0-rc.4(jiti@2.7.0)
       citty: 0.2.2
@@ -2663,7 +2660,7 @@ snapshots:
     dependencies:
       confbox: 0.3.1
       defu: 6.1.7
-      exsolve: 1.1.3
+      exsolve: 1.3.1
       pathe: 2.0.3
       pkg-types: 2.4.0
       rc9: 3.1.0
@@ -2757,8 +2754,6 @@ snapshots:
       strip-final-newline: 4.0.0
       which-command: 0.1.0
       yoctocolors: 2.2.0
-
-  exsolve@1.1.3: {}
 
   exsolve@1.3.1: {}
 
@@ -3042,7 +3037,7 @@ snapshots:
   pkg-types@2.4.0:
     dependencies:
       confbox: 0.3.1
-      exsolve: 1.1.3
+      exsolve: 1.3.1
       pathe: 2.0.3
 
   postcss@8.5.35:

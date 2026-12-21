@@ -26,7 +26,7 @@
 	},
 	"devDependencies": {
 		"@octokit/types": "^19.0.0",
-		"@pajecawav/tools": "^0.1.1",
+		"@pajecawav/tools": "^0.2.0",
 		"@pajecawav/yamf": "^0.1.0",
 		"@tailwindcss/vite": "^4.3.5",
 		"@types/js-cookie": "^3.0.6",
