@@ -48,6 +48,7 @@ export default definePage({
 		head.push({
 			title,
 			meta: [
+				{ name: "lana-route", content: "/:owner/:repo" },
 				{ name: "description", content: description },
 				{ property: "og:title", content: title },
 				{ property: "og:description", content: description },

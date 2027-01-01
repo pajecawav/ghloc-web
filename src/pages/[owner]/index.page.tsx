@@ -19,6 +19,7 @@ export default definePage({
 		head.push({
 			title,
 			meta: [
+				{ name: "lana-route", content: "/:owner" },
 				{
 					name: "description",
 					content: `Lines of code statistics for ${owner}'s GitHub repositories: LOC by language, repo size and commit activity.`,
